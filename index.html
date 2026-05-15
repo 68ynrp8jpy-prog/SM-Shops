@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MS Shops | Full Sri Lanka Business Hub</title>
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: radial-gradient(circle at 20% 30%, #0a0f1f, #01030a); color: #f0f3fa; overflow-x: hidden; }
+        .glass-card { background: rgba(12, 20, 35, 0.7); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); border-radius: 2rem; transition: all 0.3s ease; }
+        .glass-card:hover { border-color: #0ea5e9; transform: translateY(-4px); box-shadow: 0 20px 32px -12px rgba(14,165,233,0.2); }
+        .btn-primary { background: linear-gradient(115deg, #0ea5e9, #c084fc); border-radius: 3rem; font-weight: 700; transition: 0.2s; box-shadow: 0 5px 16px -4px #0ea5e9; }
+        .btn-primary:hover { transform: scale(1.02); filter: brightness(1.08); }
+        .input-glow { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.15); border-radius: 2rem; padding: 0.8rem 1.4rem; width: 100%; color: white; outline: none; transition: 0.2s; }
+        .input-glow:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.2); }
+        .fade-up { animation: rise 0.5s ease-out; }
+        @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .toast-msg { position: fixed; bottom: 90px; right: 20px; background: #0f172ad9; backdrop-filter: blur(12px); border-left: 4px solid #0ea5e9; padding: 8px 16px; border-radius: 40px; z-index: 9999; font-weight: 500; font-size: 13px; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0f1222; }
+        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 20px; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(2, 6, 23, 0.96); backdrop-filter: blur(20px); border-top: 1px solid rgba(14,165,233,0.5); display: flex; justify-content: space-around; align-items: center; padding: 12px 8px; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: #94a3b8; transition: 0.2s; cursor: pointer; padding: 6px 10px; border-radius: 28px; }
+        .nav-item.active { color: #0ea5e9; background: rgba(14,165,233,0.2); }
+        .nav-item i { width: 24px; height: 24px; stroke-width: 2px; }
+        .more-menu { position: fixed; bottom: 80px; right: 15px; background: rgba(10, 15, 30, 0.98); backdrop-filter: blur(20px); border: 1px solid #0ea5e9; border-radius: 28px; padding: 12px; width: 280px; z-index: 110; display: none; flex-direction: column; gap: 8px; box-shadow: 0 20px 35px -10px black; max-height: 70vh; overflow-y: auto; }
+        .more-menu .more-item { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 40px; font-size: 13px; font-weight: 600; transition: 0.2s; cursor: pointer; color: #cbd5e1; }
+        .more-menu .more-item:hover { background: rgba(14,165,233,0.2); color: white; }
+        .more-menu .more-item i { width: 18px; height: 18px; }
+        .search-container { margin-bottom: 20px; position: relative; }
+        .search-input { background: rgba(255,255,255,0.07); border: 1px solid rgba(14,165,233,0.4); border-radius: 3rem; padding: 12px 20px 12px 48px; width: 100%; color: white; font-size: 15px; outline: none; transition: 0.2s; }
+        .search-input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.2); }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #0ea5e9; }
+        .clear-search { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; font-size: 18px; font-weight: bold; padding: 4px; }
+        .edit-item-list { max-height: 200px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-7xl mx-auto px-5 py-6 pb-32">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="switchView('home')">
+                <div class="w-10 h-10 btn-primary rounded-2xl flex items-center justify-center"><i data-lucide="shopping-bag" class="w-5 h-5"></i></div>
+                <h1 class="text-2xl font-black tracking-tight"><span class="text-sky-400">MS</span> Shops</h1>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="toggleLanguage()" class="glass-card px-4 py-2 text-xs font-black rounded-full flex items-center gap-1"><i data-lucide="languages"></i> <span id="langBtnText">සිංහල</span></button>
+                <div id="authBadge"><button onclick="openLoginModal()" id="loginBtnMain" class="btn-primary px-5 py-2 text-sm">Login</button></div>
+                <div id="userMenu" class="hidden items-center gap-2"><span id="userNameDisplay" class="text-sm font-bold"></span><button onclick="logoutUser()" class="text-rose-400 text-xs">Exit</button></div>
+            </div>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="globalSearchInput" class="search-input" placeholder="🔍 Search shops by name, item, or district...">
+            <span id="clearSearchBtn" class="clear-search" onclick="clearGlobalSearch()" style="display: none;">✕</span>
+        </div>
+
+        <!-- VIEWS -->
+        <div id="viewContainer" class="space-y-8">
+            <div id="homeView" class="fade-up">
+                <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+                    <div><div class="flex gap-2 mb-2"><div class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></div><span class="text-[10px] font-black text-sky-400 tracking-widest">LIVE MARKET</span></div>
+                        <h2 class="text-5xl md:text-7xl font-black leading-tight">Find Local <span class="text-sky-400">Shops</span>.</h2>
+                        <p class="text-white/40 mt-4">Discover verified grocery, veggies, electronics & more from local shops across 25 districts.</p>
+                        <div class="flex gap-4 mt-6"><button onclick="switchView('near')" class="btn-primary px-7 py-3 text-sm">📍 Explore Near Me</button><button onclick="switchView('register')" class="glass-card px-7 py-3 font-bold text-sm">✨ Register Shop</button></div>
+                    </div>
+                    <div class="glass-card p-2 rotate-1 hover:rotate-0 transition"><img src="https://images.unsplash.com/photo-1556741533-6e6a3bd8e0d2?w=600" class="rounded-2xl" alt="market"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-14">
+                    <div class="glass-card p-4 text-center"><div class="text-3xl font-black"><span id="statDistrictsCount" class="counter-number">0</span></div><div class="text-[10px] uppercase text-sky-400">Districts</div></div>
+                    <div class="glass-card p-4 text-center"><div class="text-3xl font-black"><span id="statTotalShops" class="counter-number">0</span></div><div class="text-[10px] uppercase text-sky-400">Shops</div></div>
+                    <div class="glass-card p-4 text-center"><div class="text-3xl font-black"><span id="statItemsCount" class="counter-number">0</span></div><div class="text-[10px] uppercase text-sky-400">Items</div></div>
+                    <div class="glass-card p-4 text-center"><div class="text-3xl font-black"><span id="statRatingAvg" class="counter-number">0</span>★</div><div class="text-[10px] uppercase text-sky-400">Avg Rating</div></div>
+                    <div class="glass-card p-4 text-center"><div class="text-3xl font-black"><span id="statUsersCount" class="counter-number">0</span></div><div class="text-[10px] uppercase text-sky-400">Merchants</div></div>
+                </div>
+                <h3 class="text-2xl font-black mb-5 flex items-center gap-2">🔥 Featured Shops</h3>
+                <div id="featuredGrid" class="grid md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div id="nearView" class="hidden fade-up"><div class="glass-card p-6 mb-8"><div class="flex flex-wrap gap-5 items-end"><div class="flex-1"><label class="text-[10px] font-black uppercase text-sky-400">District</label><select id="nearDistrict" class="input-glow mt-1" onchange="loadTownsForNear()"></select></div><div class="flex-1"><label class="text-[10px] font-black uppercase text-sky-400">Town</label><select id="nearTown" class="input-glow mt-1"><option value="">All Towns</option></select></div><button onclick="searchNearbyAction()" class="btn-primary px-8 py-2.5 text-sm"><i data-lucide="search"></i> Search</button></div></div><div id="nearResultGrid" class="grid md:grid-cols-3 gap-6"></div></div>
+
+            <div id="registerView" class="hidden fade-up"><div class="glass-card p-7 max-w-4xl mx-auto"><div class="flex justify-between items-start flex-wrap gap-3"><h2 class="text-2xl font-black">📋 Register Your Shop</h2><button onclick="openGoogleMapsHelper()" class="text-xs bg-sky-500/20 px-4 py-2 rounded-full hover:bg-sky-500/40 flex gap-1"><i data-lucide="map"></i> Open Google Maps</button></div><p class="text-white/40 mb-5">Join MS Shops & reach thousands daily — all fields are required for full listing, but you can register a small shop with just name, district, town, email & password + at least 1 item.</p>
+                <form id="shopRegForm" class="space-y-4"><div class="grid md:grid-cols-2 gap-4"><input type="text" id="shopName" placeholder="Shop Name *" class="input-glow" required><select id="shopCategory" class="input-glow"><option value="grocery">🏪 Grocery / Bakery</option><option value="vegetables">🥬 Vegetables</option><option value="fruits">🍎 Fruits</option><option value="milk">🥛 Dairy</option><option value="hardware">🔨 Hardware</option><option value="phone">📱 Electronics</option><option value="garage">🔧 Garage</option></select></div><div class="grid md:grid-cols-2 gap-4"><input type="text" id="ownerName" placeholder="Owner Full Name *" class="input-glow"><input type="email" id="ownerEmail" placeholder="Email *" class="input-glow"></div><div class="grid md:grid-cols-2 gap-4"><input type="password" id="ownerPass" placeholder="Password *" class="input-glow"><input type="tel" id="shopPhone" placeholder="Phone *" class="input-glow"></div><div class="grid md:grid-cols-2 gap-4"><select id="shopDistrict" class="input-glow" onchange="loadTownsForReg()"></select><select id="shopTown" class="input-glow"></select></div><input type="text" id="shopAddress" placeholder="Street address (optional)" class="input-glow"><div class="grid md:grid-cols-2 gap-4"><input type="text" id="shopLat" placeholder="Latitude (e.g., 6.1602)" class="input-glow"><input type="text" id="shopLng" placeholder="Longitude (e.g., 80.9844)" class="input-glow"></div><div class="bg-sky-500/10 p-3 rounded-xl text-xs"><i data-lucide="info" class="inline w-4 h-4"></i> 📍 Right-click on Google Maps → "What's here?" → copy numbers.</div><div><label class="text-sm font-bold">📸 Shop Photo (upload image)</label><input type="file" id="shopPhotoFile" accept="image/*" class="input-glow pt-2"></div><div><label class="text-sm font-bold">🛍️ Items & Prices (minimum 1 item)</label><div id="itemsRegisterList" class="space-y-2 mt-2"></div><div class="flex flex-wrap gap-2 mt-3"><input type="text" id="itemName" placeholder="Item name" class="input-glow flex-1"><input type="number" id="itemPrice" placeholder="Price LKR" class="input-glow w-28"><input type="number" id="itemDisc" placeholder="Discount %" class="input-glow w-24"><button type="button" onclick="addRegItem()" class="btn-primary px-4 py-2 text-xs">+ Add</button></div></div><button type="button" onclick="submitNewShop()" class="btn-primary w-full py-3 text-base font-black">🚀 PUBLISH SHOP</button></form></div></div>
+
+            <div id="dashboardView" class="hidden fade-up"><div class="glass-card p-7"><div class="flex justify-between items-center flex-wrap"><h2 class="text-2xl font-black">📊 My Dashboard</h2><button onclick="switchView('register')" class="btn-primary px-4 py-2 text-xs">+ New Listing</button></div><div id="myShopsDashboard" class="mt-6 space-y-4"></div></div></div>
+
+            <div id="compareView" class="hidden fade-up"><div class="glass-card p-7"><h2 class="text-2xl font-black">💰 Live Price Comparison</h2><div id="priceCompareTable" class="mt-5 overflow-x-auto"><table class="w-full text-left"><thead class="text-xs text-sky-400 border-b"><tr><th class="py-2">Item</th><th>Avg Price (LKR)</th><th>Best District</th></tr></thead><tbody id="compareTbody"></tbody></table></div></div></div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="switchView('home')"><i data-lucide="home"></i><span>Home</span></div>
+        <div class="nav-item" onclick="toggleAIChat()"><i data-lucide="bot"></i><span>AI Bot</span></div>
+        <div class="nav-item" onclick="switchView('register')"><i data-lucide="plus-circle"></i><span>Register</span></div>
+        <div class="nav-item" onclick="switchView('dashboard')"><i data-lucide="store"></i><span>My Shop</span></div>
+        <div class="nav-item" id="moreOptionsBtn" onclick="toggleMoreMenu()"><i data-lucide="menu"></i><span>More</span></div>
+    </div>
+
+    <!-- MORE MENU -->
+    <div id="moreMenu" class="more-menu">
+        <div class="more-item" onclick="executeAction('near')"><i data-lucide="map-pin"></i> Near Me Search</div>
+        <div class="more-item" onclick="executeAction('compare')"><i data-lucide="trending-up"></i> Price Comparison</div>
+        <div class="more-item" onclick="executeAction('map')"><i data-lucide="map"></i> All Shops Map View</div>
+        <div class="more-item" onclick="executeAction('toprated')"><i data-lucide="award"></i> Top Rated Shops</div>
+        <div class="more-item" onclick="executeAction('offers')"><i data-lucide="badge-percent"></i> Discount Offers</div>
+        <div class="more-item" onclick="exportData()"><i data-lucide="download"></i> Export Backup</div>
+        <div class="more-item" onclick="importDataPrompt()"><i data-lucide="upload"></i> Import Backup (Sync)</div>
+        <div class="more-item" onclick="executeAction('help')"><i data-lucide="help-circle"></i> 📘 How to Register</div>
+    </div>
+
+    <!-- EDIT SHOP MODAL -->
+    <div id="editShopModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[200] flex items-center justify-center p-4 overflow-y-auto"><div class="glass-card p-6 w-full max-w-3xl max-h-[90vh] overflow-auto"><h3 class="text-2xl font-black mb-4">✏️ Edit Your Shop</h3><div id="editFormContainer"></div><div class="flex justify-end gap-3 mt-4"><button onclick="closeEditModal()" class="px-5 py-2 bg-white/10 rounded-full">Cancel</button><button id="saveEditBtn" class="btn-primary px-6 py-2">Save Changes</button></div></div></div>
+
+    <!-- AI CHAT MODAL -->
+    <div id="aiChatModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[150] flex items-center justify-center p-4"><div class="glass-card w-full max-w-md flex flex-col h-[500px]"><div class="bg-gradient-to-r from-sky-600 to-purple-600 p-4 rounded-t-2xl flex justify-between"><h3 class="font-bold">🤖 MS Shops AI Assistant</h3><button onclick="toggleAIChat()">✕</button></div><div id="chatMessagesArea" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"><div class="bg-white/10 p-3 rounded-xl">Hello! I'm MS AI. Ask me about coordinates, registration, best shops, discounts, or "who made you".</div></div><div class="p-3 border-t border-white/10 flex gap-2"><input type="text" id="chatInputField" class="input-glow py-2 text-sm flex-1" placeholder="Ask something..."><button onclick="sendChatMessage()" class="btn-primary px-4 py-2">Send</button></div></div></div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModalGlobal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[140] flex items-center justify-center p-4"><div class="glass-card p-7 w-full max-w-md"><h3 class="text-xl font-black mb-3">Merchant Login</h3><input type="email" id="loginEmailField" placeholder="Email" class="input-glow mb-3"><input type="password" id="loginPassField" placeholder="Password" class="input-glow mb-5"><button onclick="performLoginAction()" class="btn-primary w-full py-2.5">Sign In</button><button onclick="closeLoginModal()" class="w-full mt-3 text-white/40 text-sm">Cancel</button></div></div>
+
+    <script>
+        // ======================== FULL SRI LANKA DISTRICTS & TOWNS ========================
+        const districtsDB = {
+            "Colombo": ["Colombo 01-15","Dehiwala","Moratuwa","Maharagama","Nugegoda","Battaramulla","Kotte","Ratmalana","Mount Lavinia"],
+            "Gampaha": ["Negombo","Wattala","Gampaha","Ja-Ela","Kelaniya","Kadawatha","Minuwangoda","Katunayake","Nittambuwa"],
+            "Kalutara": ["Kalutara","Panadura","Horana","Bandaragama","Beruwala","Aluthgama","Matugama","Wadduwa"],
+            "Kandy": ["Kandy City","Peradeniya","Katugastota","Gampola","Nawalapitiya","Kadugannawa","Akurana","Kundasale"],
+            "Matale": ["Matale","Dambulla","Sigiriya","Galewela","Ukuwela","Rattota"],
+            "Nuwara Eliya": ["Nuwara Eliya","Hatton","Talawakele","Ginigathena","Ragala","Nanu Oya"],
+            "Galle": ["Galle Fort","Hikkaduwa","Ambalangoda","Ahangama","Karapitiya","Elpitiya","Baddegama"],
+            "Matara": ["Matara Town","Weligama","Akuressa","Dikwella","Deniyaya","Kamburupitiya"],
+            "Hambantota": ["Hambantota","Tangalle","Tissamaharama","Beliatta","Ambalantota","Suriyawewa","Mamadala"],
+            "Jaffna": ["Jaffna City","Chavakachcheri","Nallur","Point Pedro","Kopay","Manipay","Kayts"],
+            "Kilinochchi": ["Kilinochchi","Pallai","Paranthan"],
+            "Mannar": ["Mannar","Nanattan","Madhu","Pesalai"],
+            "Vavuniya": ["Vavuniya","Cheddikulam","Nelukkulam"],
+            "Mullaitivu": ["Mullaitivu","Puthukkudiyiruppu","Oddusuddan"],
+            "Batticaloa": ["Batticaloa","Kattankudy","Eravur","Valachchenai","Kalkudah"],
+            "Ampara": ["Ampara","Kalmunai","Sainthamaruthu","Akkaraipattu","Sammanthurai"],
+            "Trincomalee": ["Trincomalee","Kinniya","Kantale","Muttur","Nilaveli"],
+            "Kurunegala": ["Kurunegala","Kuliyapitiya","Narammala","Pannala","Mawathagama","Giriulla","Polgahawela"],
+            "Puttalam": ["Puttalam","Chilaw","Wennappuwa","Marawila","Anamaduwa","Dankotuwa","Kalpitiya"],
+            "Anuradhapura": ["Anuradhapura","Kekirawa","Medawachchiya","Mihintale","Tambuttegama","Thalawa"],
+            "Polonnaruwa": ["Polonnaruwa","Kaduruwela","Medirigiriya","Hingurakgoda"],
+            "Badulla": ["Badulla","Bandarawela","Haputale","Ella","Welimada","Mahiyanganaya","Passara"],
+            "Monaragala": ["Monaragala","Wellawaya","Bibile","Buttala","Kataragama","Sella Kataragama"],
+            "Ratnapura": ["Ratnapura","Balangoda","Embilipitiya","Pelmadulla","Eheliyagoda","Kuruwita","Nivithigala"],
+            "Kegalle": ["Kegalle","Mawanella","Warakapola","Rambukkana","Ruwanwella","Deraniyagala","Yatiyantota"]
+        };
+        let allShops = [];
+        let currentMerchant = null;
+        let tempItemsArray = [];
+        let currentSearchTerm = '';
+        let editingShopId = null;
+
+        function saveData() { localStorage.setItem('ms_shops_data', JSON.stringify(allShops)); localStorage.setItem('ms_merchant', JSON.stringify(currentMerchant)); updateStatsUI(); renderAll(); animateCounters(); }
+        function loadData() { 
+            let shops = localStorage.getItem('ms_shops_data'); 
+            if(shops) allShops = JSON.parse(shops); 
+            else { allShops = []; seedAllDemoShops(); }
+            // Ensure the 4 specific shops exist even if data already loaded (avoid duplicates)
+            ensureSpecificShops();
+            saveData(); // persist after ensuring
+            let user = localStorage.getItem('ms_merchant'); 
+            if(user) currentMerchant = JSON.parse(user); 
+            updateAuthUI(); renderAll(); animateCounters(); 
+        }
+        
+        // Convert DMS to decimal: "6°09'36.9\"N 80°58'26.3\"E"
+        function dmsToDecimal(dmsStr) {
+            let match = dmsStr.match(/(\d+)°(\d+)'([\d.]+)\"([NS])\s+(\d+)°(\d+)'([\d.]+)\"([EW])/);
+            if(!match) return null;
+            let latDeg = parseFloat(match[1]), latMin = parseFloat(match[2]), latSec = parseFloat(match[3]), latDir = match[4];
+            let lonDeg = parseFloat(match[5]), lonMin = parseFloat(match[6]), lonSec = parseFloat(match[7]), lonDir = match[8];
+            let lat = latDeg + latMin/60 + latSec/3600;
+            let lon = lonDeg + lonMin/60 + lonSec/3600;
+            if(latDir === 'S') lat = -lat;
+            if(lonDir === 'W') lon = -lon;
+            return { lat: lat.toFixed(6), lng: lon.toFixed(6) };
+        }
+        
+        function ensureSpecificShops() {
+            // Shop 1: Hansani Bakery
+            let coords = dmsToDecimal("6°09'36.9\"N 80°58'26.3\"E");
+            let latHans = coords ? coords.lat : "6.160250";
+            let lngHans = coords ? coords.lng : "80.973972";
+            addShopIfNotExists({
+                id: 1001, name: "Hansani Bakery (Sillara Kadé)", category: "grocery", owner: "Hansani", email: "hansani01@gmail.com", password: "han11sani3",
+                phone: "0761234567", district: "Hambantota", town: "Ambalantota", lat: latHans, lng: lngHans, address: "Mamadala, Ambalantota, Hambantota",
+                items: [{name:"Fresh Bread",price:120,discount:0},{name:"Cake Slice",price:85,discount:5},{name:"Tea Bun",price:45,discount:0}], ratingSum:0, ratingCount:0, photo:""
+            });
+            // Shop 2: Jayaweera Store
+            addShopIfNotExists({
+                id: 1002, name: "Jayaweera Store (Sillara Kadé)", category: "grocery", owner: "Jayaweera", email: "jayaweera77@gmail.com", password: "jaya44weera1",
+                phone: "+94774646475", district: "Hambantota", town: "Ambalantota", lat: "6.157500", lng: "80.985000", address: "5X6G+PMJ, Mamadala, Ambalantota",
+                items: [{name:"Rice 1kg",price:210,discount:0},{name:"Dhal 500g",price:140,discount:0},{name:"Onion 1kg",price:280,discount:10}], ratingSum:0, ratingCount:0, photo:""
+            });
+            // Shop 3: Gandara Kade
+            addShopIfNotExists({
+                id: 1003, name: "Gandara Kade (Sillara Kadé)", category: "grocery", owner: "Gandara", email: "gandara55@gmail.com", password: "gan77dara",
+                phone: "0712345678", district: "Hambantota", town: "Ambalantota", lat: "6.158242", lng: "80.985309", address: "Jansagama, Ambalantota",
+                items: [{name:"Sugar 1kg",price:190,discount:0},{name:"Coconut Oil 500ml",price:420,discount:5},{name:"Potato 1kg",price:250,discount:0}], ratingSum:0, ratingCount:0, photo:""
+            });
+            // Shop 4: Kanthi Gade
+            addShopIfNotExists({
+                id: 1004, name: "Kanthi Gade (Sillara Kadé)", category: "grocery", owner: "Kanthi", email: "kanthikade55@gmail.com", password: "kan88thi",
+                phone: "0771239876", district: "Hambantota", town: "Ambalantota", lat: "6.157213", lng: "80.988104", address: "Jansagama, Ambalantota",
+                items: [{name:"Eggs (1 tray)",price:480,discount:0},{name:"Milk Powder 400g",price:650,discount:0},{name:"Biscuit Pack",price:110,discount:0}], ratingSum:0, ratingCount:0, photo:""
+            });
+            // Shop 5: Suresh Kade
+            addShopIfNotExists({
+                id: 1005, name: "Suresh Kade (Sillara Kadé)", category: "grocery", owner: "Suresh", email: "suresh90@gmail.com", password: "su90resh",
+                phone: "0765432109", district: "Hambantota", town: "Ambalantota", lat: "6.160159", lng: "80.984405", address: "Jansagama, Ambalantota",
+                items: [{name:"Soap",price:95,discount:0},{name:"Toothpaste",price:140,discount:0},{name:"Rice Packet",price:180,discount:5}], ratingSum:0, ratingCount:0, photo:""
+            });
+        }
+        
+        function addShopIfNotExists(newShop) {
+            let exists = allShops.some(s => s.email === newShop.email);
+            if(!exists) allShops.push(newShop);
+            else {
+                // update fields if needed but preserve existing data (avoid overwriting ratings)
+                let existing = allShops.find(s => s.email === newShop.email);
+                if(existing && (!existing.lat || existing.lat === "")) {
+                    existing.lat = newShop.lat;
+                    existing.lng = newShop.lng;
+                    existing.phone = newShop.phone;
+                    existing.address = newShop.address;
+                    existing.items = newShop.items;
+                }
+            }
+        }
+        
+        function seedAllDemoShops() {
+            allShops = [];
+            // old demo
+            allShops.push({ id: Date.now()+1, name: "MS Grocery Hub", category: "grocery", owner: "Nuwan Perera", email: "demo@ms.lk", password: "1234", phone: "0771234567", district: "Colombo", town: "Dehiwala", lat: "6.8411", lng: "79.8746", photo: "", items: [{name:"Rice 1kg",price:220,discount:5},{name:"Oil 1L",price:680,discount:0}], ratingSum: 28, ratingCount: 7 });
+            allShops.push({ id: Date.now()+2, name: "MS Fruits", category: "fruits", owner: "Kamala Silva", email: "kamala@ms.lk", password: "1234", phone: "0712345678", district: "Galle", town: "Hikkaduwa", photo: "", items: [{name:"Mango 1kg",price:350,discount:10}], ratingSum: 20, ratingCount: 5 });
+            // the 5 specific shops will be added via ensureSpecificShops
+        }
+        
+        function computeStats() { let totalItems = allShops.reduce((acc,s)=>acc+s.items.length,0); let avgRatingOverall = allShops.reduce((acc,s)=>acc+(s.ratingSum/(s.ratingCount||1)),0) / (allShops.length||1); let uniqueMerchants = new Set(allShops.map(s=>s.email)).size; return { districts: Object.keys(districtsDB).length, shops: allShops.length, items: totalItems, rating: avgRatingOverall.toFixed(1), merchants: uniqueMerchants }; }
+        function animateCounters() { let stats = computeStats(); animateNumber('statDistrictsCount',0,stats.districts,600); animateNumber('statTotalShops',0,stats.shops,800); animateNumber('statItemsCount',0,stats.items,800); animateNumber('statRatingAvg',0,parseFloat(stats.rating),600); animateNumber('statUsersCount',0,stats.merchants,600); }
+        function animateNumber(elementId, start, end, duration) { let elem = document.getElementById(elementId); if(!elem) return; let range = end - start; let startTime = null; function step(timestamp) { if (!startTime) startTime = timestamp; let progress = Math.min((timestamp - startTime) / duration, 1); let value = Math.floor(start + range * progress); elem.innerText = value; if (progress < 1) requestAnimationFrame(step); else elem.innerText = end; } requestAnimationFrame(step); }
+        function updateStatsUI() { let stats = computeStats(); document.getElementById('statTotalShops').innerText = stats.shops; document.getElementById('statItemsCount').innerText = stats.items; document.getElementById('statDistrictsCount').innerText = stats.districts; document.getElementById('statRatingAvg').innerText = stats.rating; document.getElementById('statUsersCount').innerText = stats.merchants; }
+        
+        function renderFeatured() { let grid = document.getElementById('featuredGrid'); if(!grid) return; let shops = filterBySearch(allShops).slice(0,8); if(shops.length===0){ grid.innerHTML='<div class="col-span-full glass-card p-10 text-center">✨ No shops match.</div>'; return; } grid.innerHTML = shops.map(s => `<div class="glass-card p-5"><div class="flex items-center gap-3 mb-3">${s.photo ? `<img src="${s.photo}" class="w-14 h-14 rounded-2xl object-cover border border-sky-400">` : `<div class="text-5xl">${getEmoji(s.category)}</div>`}<div><h3 class="text-xl font-black">${escapeHtml(s.name)}</h3><p class="text-xs text-sky-300">${s.district} • ${s.town}</p></div></div><div class="flex justify-between mt-3"><span class="text-yellow-400">⭐ ${(s.ratingSum/(s.ratingCount||1)).toFixed(1)}</span><button onclick="viewShopDetail('${s.id}')" class="text-sm font-bold text-sky-400">View →</button></div></div>`).join(''); refreshIcons(); }
+        function getEmoji(cat) { const m={grocery:'🏪',vegetables:'🥬',fruits:'🍎',milk:'🥛',hardware:'🔨',phone:'📱',garage:'🔧'}; return m[cat]||'🏪'; }
+        function filterBySearch(shops) { if(!currentSearchTerm) return shops; let term = currentSearchTerm.toLowerCase(); return shops.filter(s => s.name.toLowerCase().includes(term) || s.district.toLowerCase().includes(term) || s.town.toLowerCase().includes(term) || s.items.some(it => it.name.toLowerCase().includes(term))); }
+        function handleGlobalSearch() { let input = document.getElementById('globalSearchInput'); currentSearchTerm = input.value; document.getElementById('clearSearchBtn').style.display = currentSearchTerm ? 'flex' : 'none'; renderAll(); }
+        function clearGlobalSearch() { document.getElementById('globalSearchInput').value = ''; currentSearchTerm = ''; document.getElementById('clearSearchBtn').style.display = 'none'; renderAll(); }
+
+        // EDIT SHOP LOGIC (unchanged, works for seeded shops)
+        function openEditShop(shopId) { editingShopId = shopId; let shop = allShops.find(s=>s.id==shopId); if(!shop) return; let container = document.getElementById('editFormContainer'); container.innerHTML = `<div class="space-y-4"><input id="editShopName" value="${escapeHtml(shop.name)}" placeholder="Shop Name" class="input-glow"><select id="editCategory" class="input-glow">${['grocery','vegetables','fruits','milk','hardware','phone','garage'].map(c=>`<option ${shop.category===c?'selected':''} value="${c}">${c}</option>`).join('')}</select><input id="editPhone" value="${escapeHtml(shop.phone)}" placeholder="Phone" class="input-glow"><div class="grid grid-cols-2 gap-2"><input id="editLat" value="${shop.lat||''}" placeholder="Lat" class="input-glow"><input id="editLng" value="${shop.lng||''}" placeholder="Lng" class="input-glow"></div><div><label class="font-bold text-sm">Items & Prices</label><div id="editItemsList" class="space-y-2 mt-2 max-h-48 overflow-auto"></div><div class="flex gap-2 mt-2"><input type="text" id="newItemName" placeholder="New item" class="input-glow flex-1"><input type="number" id="newItemPrice" placeholder="Price" class="input-glow w-24"><input type="number" id="newItemDisc" placeholder="Disc%" class="input-glow w-20"><button type="button" onclick="addEditItem()" class="btn-primary px-3 py-1 text-xs">+Add</button></div></div><input type="file" id="editPhotoFile" accept="image/*" class="input-glow pt-2"></div>`;
+        renderEditItemsList(shop.items);
+        document.getElementById('editShopModal').classList.remove('hidden');
+        document.getElementById('saveEditBtn').onclick = () => saveEditedShop(shopId);
+        }
+        function renderEditItemsList(items) { let cont = document.getElementById('editItemsList'); if(!cont) return; cont.innerHTML = items.map((it,idx)=>`<div class="flex justify-between bg-white/10 p-2 rounded-lg"><div><span class="font-medium">${escapeHtml(it.name)}</span><span class="ml-2">LKR ${it.price} ${it.discount>0?`(-${it.discount}%)`:''}</span></div><button onclick="removeEditItem(${idx})" class="text-rose-400 text-xs">✕</button></div>`).join(''); window.editItemsRef = items; }
+        function addEditItem() { let name=document.getElementById('newItemName')?.value.trim(); let price=parseFloat(document.getElementById('newItemPrice')?.value); if(!name||isNaN(price)) return showToast("Name & price required",true); let disc=parseFloat(document.getElementById('newItemDisc')?.value)||0; let shop = allShops.find(s=>s.id==editingShopId); if(shop){ shop.items.push({name,price,discount:disc}); renderEditItemsList(shop.items); document.getElementById('newItemName').value=''; document.getElementById('newItemPrice').value=''; document.getElementById('newItemDisc').value=''; saveData(); } }
+        function removeEditItem(idx) { let shop = allShops.find(s=>s.id==editingShopId); if(shop){ shop.items.splice(idx,1); renderEditItemsList(shop.items); saveData(); } }
+        async function saveEditedShop(shopId) { let shop = allShops.find(s=>s.id==shopId); if(!shop) return; shop.name = document.getElementById('editShopName').value; shop.category = document.getElementById('editCategory').value; shop.phone = document.getElementById('editPhone').value; shop.lat = document.getElementById('editLat').value; shop.lng = document.getElementById('editLng').value; let photoFile = document.getElementById('editPhotoFile').files[0]; if(photoFile) shop.photo = await toBase64(photoFile); saveData(); closeEditModal(); showToast("Shop updated successfully!"); renderAll(); if(currentMerchant && currentMerchant.email===shop.email) renderDashboard(); }
+        function closeEditModal() { document.getElementById('editShopModal').classList.add('hidden'); editingShopId=null; }
+        function renderDashboard() { let container=document.getElementById('myShopsDashboard'); if(!container) return; if(!currentMerchant){ container.innerHTML='<div class="glass-card p-8 text-center">Login to see your shops.</div>'; return; } let my=allShops.filter(s=>s.email===currentMerchant.email); if(my.length===0){ container.innerHTML='<div class="glass-card p-8 text-center">No shops. <button onclick="switchView(\'register\')" class="text-sky-400">Register now</button></div>'; return; } container.innerHTML=my.map(s=>`<div class="glass-card p-4 flex justify-between items-center flex-wrap gap-3"><div class="flex gap-3"><div class="w-12 h-12 rounded-xl bg-slate-700 overflow-hidden">${s.photo?`<img src="${s.photo}" class="w-full h-full object-cover">`:`<div class="text-2xl">${getEmoji(s.category)}</div>`}</div><div><h3 class="font-black">${escapeHtml(s.name)}</h3><p class="text-xs">${s.district}, ${s.town} ⭐ ${(s.ratingSum/(s.ratingCount||1)).toFixed(1)}</p></div></div><div><button onclick="openEditShop('${s.id}')" class="text-green-400 text-sm mr-3">✏️ Edit</button><button onclick="deleteMyShop('${s.id}')" class="text-rose-400 text-sm">Delete</button></div></div>`).join(''); }
+        function deleteMyShop(id) { if(confirm("Delete permanently?")){ allShops=allShops.filter(s=>s.id!=id); saveData(); renderDashboard(); renderFeatured(); showToast("Deleted"); } }
+        function searchNearbyAction() { let dist=document.getElementById('nearDistrict').value; let town=document.getElementById('nearTown').value; if(!dist){ showToast("Select district",true); return; } let filtered=filterBySearch(allShops.filter(s=>s.district===dist && (town===""||s.town===town))); let grid=document.getElementById('nearResultGrid'); if(filtered.length===0){ grid.innerHTML=`<div class="col-span-full glass-card p-12 text-center">No shops found</div>`; return; } grid.innerHTML=filtered.map(s=>`<div class="glass-card p-5"><div class="flex gap-3 items-center"><div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-700">${s.photo?`<img src="${s.photo}" class="w-full h-full object-cover">`:`<div class="text-3xl">${getEmoji(s.category)}</div>`}</div><div><h4 class="font-black">${escapeHtml(s.name)}</h4><p>${s.town}, ${s.district}</p></div></div><button onclick="viewShopDetail('${s.id}')" class="btn-primary text-xs px-3 py-1 mt-2 w-full">Details</button></div>`).join(''); refreshIcons(); }
+        function renderComparisonTable() { let itemMap=new Map(); allShops.forEach(s=>{ s.items.forEach(it=>{ let key=it.name.toLowerCase(); if(!itemMap.has(key)) itemMap.set(key,{total:0,count:0,bestDist:'',bestPrice:Infinity}); let data=itemMap.get(key); data.total+=it.price; data.count++; if(it.price<data.bestPrice){ data.bestPrice=it.price; data.bestDist=s.district; } }); }); let tbody=document.getElementById('compareTbody'); if(!tbody) return; let entries=Array.from(itemMap.entries()).slice(0,10); tbody.innerHTML=entries.map(([name,data])=>`<tr class="border-b border-white/10"><td class="py-2">${escapeHtml(name)}</td><td>LKR ${(data.total/data.count).toFixed(0)}</td><td class="text-sky-300">${data.bestDist}</td></tr>`).join(''); if(entries.length===0) tbody.innerHTML='<tr><td colspan="3" class="text-center">No data</td></tr>'; }
+        function renderAll() { renderFeatured(); renderDashboard(); renderComparisonTable(); if(!document.getElementById('nearView').classList.contains('hidden')) searchNearbyAction(); }
+
+        async function submitNewShop() { let name=document.getElementById('shopName').value.trim(), cat=document.getElementById('shopCategory').value, owner=document.getElementById('ownerName').value.trim(), email=document.getElementById('ownerEmail').value.trim(), pwd=document.getElementById('ownerPass').value, phone=document.getElementById('shopPhone').value.trim(), district=document.getElementById('shopDistrict').value, town=document.getElementById('shopTown').value, lat=document.getElementById('shopLat').value.trim(), lng=document.getElementById('shopLng').value.trim(); if(!name||!owner||!email||!pwd||!phone||!district||!town){ showToast("Fill all required",true); return; } if(tempItemsArray.length===0){ showToast("Add at least one item",true); return; } let photoFile = document.getElementById('shopPhotoFile').files[0]; let photoBase64=""; if(photoFile) photoBase64 = await toBase64(photoFile); let newShop={ id:Date.now(), name, category:cat, owner, email, password:pwd, phone, district, town, lat, lng, photo:photoBase64, items:[...tempItemsArray], ratingSum:0, ratingCount:0 }; allShops.push(newShop); saveData(); currentMerchant={email,name:owner}; localStorage.setItem('ms_merchant',JSON.stringify(currentMerchant)); showToast("✅ Shop Registered!"); document.getElementById('shopRegForm').reset(); tempItemsArray=[]; refreshRegItemsUI(); switchView('dashboard'); renderAll(); }
+        function toBase64(file) { return new Promise((r)=>{ let fr=new FileReader(); fr.onload=e=>r(e.target.result); fr.readAsDataURL(file); }); }
+        function addRegItem() { let name=document.getElementById('itemName').value.trim(); let price=parseFloat(document.getElementById('itemPrice').value); if(!name||isNaN(price)){ showToast("Enter name & price",true); return; } let disc=parseFloat(document.getElementById('itemDisc').value)||0; tempItemsArray.push({name,price,discount:disc}); refreshRegItemsUI(); document.getElementById('itemName').value=''; document.getElementById('itemPrice').value=''; document.getElementById('itemDisc').value=''; }
+        function refreshRegItemsUI() { let cont=document.getElementById('itemsRegisterList'); cont.innerHTML=tempItemsArray.map((it,i)=>`<div class="flex justify-between bg-white/10 p-2 rounded-xl"><span>${escapeHtml(it.name)}</span><span>LKR ${it.price} ${it.discount>0?`(-${it.discount}%)`:''}</span><button onclick="removeRegItem(${i})" class="text-rose-400 text-xs">✕</button></div>`).join(''); }
+        function removeRegItem(idx) { tempItemsArray.splice(idx,1); refreshRegItemsUI(); }
+        function exportData() { let dataStr = JSON.stringify(allShops); let blob = new Blob([dataStr], {type:"application/json"}); let url = URL.createObjectURL(blob); let a = document.createElement('a'); a.href = url; a.download = `msshops_backup_${new Date().toISOString().slice(0,19)}.json`; a.click(); URL.revokeObjectURL(url); showToast("Backup exported!"); }
+        function importDataPrompt() { let input = document.createElement('input'); input.type = 'file'; input.accept = 'application/json'; input.onchange = async (e) => { let file = e.target.files[0]; if(!file) return; let text = await file.text(); try { let imported = JSON.parse(text); if(Array.isArray(imported)) { allShops = imported; saveData(); showToast("Data imported & merged successfully!"); renderAll(); } else throw new Error(); } catch(e){ showToast("Invalid backup file", true); } }; input.click(); }
+        function performLoginAction() { let email=document.getElementById('loginEmailField').value; let pwd=document.getElementById('loginPassField').value; let shop=allShops.find(s=>s.email===email && s.password===pwd); if(shop){ currentMerchant={email,name:shop.owner}; localStorage.setItem('ms_merchant',JSON.stringify(currentMerchant)); showToast(`Welcome ${shop.owner}`); closeLoginModal(); updateAuthUI(); renderDashboard(); switchView('dashboard'); } else showToast("Invalid credentials",true); }
+        function logoutUser() { currentMerchant=null; localStorage.removeItem('ms_merchant'); updateAuthUI(); switchView('home'); showToast("Logged out"); }
+        function updateAuthUI() { let loginBtn=document.getElementById('loginBtnMain'); let userMenu=document.getElementById('userMenu'); let userNameSpan=document.getElementById('userNameDisplay'); if(currentMerchant){ loginBtn.classList.add('hidden'); userMenu.classList.remove('hidden'); userNameSpan.innerText=currentMerchant.name.split(' ')[0]; } else { loginBtn.classList.remove('hidden'); userMenu.classList.add('hidden'); } }
+        function openLoginModal() { document.getElementById('loginModalGlobal').classList.remove('hidden'); }
+        function closeLoginModal() { document.getElementById('loginModalGlobal').classList.add('hidden'); }
+        function toggleAIChat() { document.getElementById('aiChatModal').classList.toggle('hidden'); }
+        function sendChatMessage() { let inp=document.getElementById('chatInputField'); let msg=inp.value.trim(); if(!msg) return; let chatDiv=document.getElementById('chatMessagesArea'); chatDiv.innerHTML+=`<div class="bg-sky-500/20 p-2 rounded-xl ml-auto text-right">${escapeHtml(msg)}</div>`; inp.value=''; setTimeout(()=>{ let reply = msg.toLowerCase().includes('who made you')?"I was created by Matheesha Sasmin, a passionate Sri Lankan developer!":(msg.includes('edit')?"You can edit your shop from Dashboard → Edit button":(msg.includes('login')?"You can login with seeded shop emails: hansani01@gmail.com / han11sani3 etc.":"Hello! Use More menu to export/import data or check price comparison.")); chatDiv.innerHTML+=`<div class="bg-white/10 p-2 rounded-xl">${reply}</div>`; chatDiv.scrollTop=chatDiv.scrollHeight; }, 300); }
+        function switchView(view) { document.querySelectorAll('#viewContainer > div').forEach(v=>v.classList.add('hidden')); let id={home:'homeView', near:'nearView', register:'registerView', dashboard:'dashboardView', compareView:'compareView'}[view]; if(id) document.getElementById(id).classList.remove('hidden'); if(view==='near'){ populateDistricts('nearDistrict'); searchNearbyAction(); } if(view==='register'){ populateDistricts('shopDistrict'); tempItemsArray=[]; refreshRegItemsUI(); } if(view==='dashboard') renderDashboard(); if(view==='compareView') renderComparisonTable(); window.scrollTo(0,0); }
+        function populateDistricts(selId){ let sel=document.getElementById(selId); sel.innerHTML='<option value="">Select District</option>'; Object.keys(districtsDB).forEach(d=>sel.innerHTML+=`<option value="${d}">${d}</option>`); }
+        function loadTownsForNear(){ let dist=document.getElementById('nearDistrict').value; let townSel=document.getElementById('nearTown'); townSel.innerHTML='<option value="">All Towns</option>'; if(districtsDB[dist]) districtsDB[dist].forEach(t=>townSel.innerHTML+=`<option value="${t}">${t}</option>`); }
+        function loadTownsForReg(){ let dist=document.getElementById('shopDistrict').value; let townSel=document.getElementById('shopTown'); townSel.innerHTML='<option value="">Select Town</option>'; if(districtsDB[dist]) districtsDB[dist].forEach(t=>townSel.innerHTML+=`<option value="${t}">${t}</option>`); }
+        function viewShopDetail(id) { let shop = allShops.find(s=>s.id==id); if(!shop) return; let avg = (shop.ratingSum/(shop.ratingCount||1)).toFixed(1); let itemsHtml = shop.items.map(it => `<div class="flex justify-between border-b border-white/10 py-2"><span>${escapeHtml(it.name)}</span><span>${it.discount>0?`<span class="line-through text-white/40 mr-2">LKR ${it.price}</span> LKR ${(it.price*(100-it.discount)/100).toFixed(0)} <span class="text-emerald-400 text-xs">-${it.discount}%</span>`:`LKR ${it.price}`}</span></div>`).join(''); let modal = document.createElement('div'); modal.className = 'fixed inset-0 bg-black/80 backdrop-blur-lg z-[200] flex items-center justify-center p-4'; modal.innerHTML = `<div class="glass-card max-w-lg w-full p-6 max-h-[80vh] overflow-auto"><div class="flex justify-between"><div class="flex gap-3"><div class="w-16 h-16 rounded-2xl overflow-hidden bg-slate-700 flex items-center justify-center">${shop.photo ? `<img src="${shop.photo}" class="w-full h-full object-cover">` : `<div class="text-4xl">${getEmoji(shop.category)}</div>`}</div><div><h2 class="text-2xl font-black">${escapeHtml(shop.name)}</h2><p class="text-white/50 text-sm">${shop.district} • ${shop.town}</p></div></div><button onclick="this.closest('.fixed').remove()">✕</button></div><p class="mt-2">📞 ${shop.phone}</p><div class="flex gap-2 my-2"><span class="text-yellow-400">⭐ ${avg}</span><span>(${shop.ratingCount||0} ratings)</span></div><div class="bg-white/5 p-3 rounded-xl"><h4 class="font-bold">🛍️ Items</h4>${itemsHtml}</div><div><p class="font-semibold">Rate this shop:</p><div class="flex gap-2">${[1,2,3,4,5].map(star => `<button onclick="rateShopById(${shop.id}, ${star})" class="text-3xl ${star<=Math.round(avg)?'text-yellow-400':'text-white/30'}">★</button>`).join('')}</div></div>${shop.lat && shop.lng ? `<a href="https://www.google.com/maps?q=${shop.lat},${shop.lng}" target="_blank" class="btn-primary block text-center mt-4 py-2">📍 Navigate</a>` : ''}</div>`; document.body.appendChild(modal); refreshIcons(); }
+        async function rateShopById(id, stars) { let s = allShops.find(x=>x.id==id); if(s) { s.ratingSum = (s.ratingSum||0)+stars; s.ratingCount = (s.ratingCount||0)+1; saveData(); renderAll(); showToast(`Rated ${stars} stars!`); document.querySelector('.fixed')?.remove(); viewShopDetail(id); } }
+        function showToast(msg,err=false){ let t=document.createElement('div'); t.className=`toast-msg ${err?'border-rose-500':''}`; t.innerText=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3000); }
+        function escapeHtml(str){ return String(str).replace(/[&<>]/g,function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+        function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+        function toggleMoreMenu(){ let menu=document.getElementById('moreMenu'); if(menu) menu.style.display=menu.style.display==='flex'?'none':'flex'; }
+        function openGoogleMapsHelper() { window.open('https://www.google.com/maps','_blank'); showToast("Open Maps, right-click → 'What's here?' → copy coordinates",false); }
+        function executeAction(action) { toggleMoreMenu(); if(action==='near') switchView('near'); else if(action==='compare') switchView('compareView'); else if(action==='map'){ let coords=allShops.filter(s=>s.lat&&s.lng).map(s=>`${s.lat},${s.lng}`).join('&q='); if(coords) window.open(`https://www.google.com/maps/search/${coords}`,'_blank'); else showToast("No coordinates",true); } else if(action==='toprated'){ let sorted=[...allShops].sort((a,b)=>(b.ratingSum/(b.ratingCount||1))-(a.ratingSum/(a.ratingCount||1))).slice(0,5); alert("🏆 Top Rated:\n"+sorted.map(s=>`${s.name} ⭐ ${(s.ratingSum/(s.ratingCount||1)).toFixed(1)}`).join('\n')); } else if(action==='offers'){ let d=allShops.filter(s=>s.items.some(it=>it.discount>0)); showToast(d.length?`${d.length} shops have offers!`:"No discounts yet"); } else if(action==='help') alert("📘 Edit shops: Dashboard → Edit button. Sync: Export/Import backup in More menu."); }
+        function toggleLanguage() { /* placeholder */ }
+        window.onclick=function(e){ let menu=document.getElementById('moreMenu'); if(menu && e.target!==document.getElementById('moreOptionsBtn') && !menu.contains(e.target)) menu.style.display='none'; };
+        document.getElementById('globalSearchInput')?.addEventListener('input',handleGlobalSearch);
+        window.onload=()=>{ loadData(); populateDistricts('nearDistrict'); populateDistricts('shopDistrict'); refreshIcons(); setInterval(refreshIcons,800); };
+    </script>
+</body>
+</html>
